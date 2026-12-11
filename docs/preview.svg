@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" width="640" height="320" role="img" aria-label="Агент обращается к MCP-серверу, который читает XML-выгрузку 1С">
+  <rect width="640" height="320" fill="#f7f9fc"/>
+  <rect x="28" y="96" width="150" height="128" rx="12" fill="#fff" stroke="#c9d6ea" stroke-width="2"/>
+  <text x="103" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1b3f9e" text-anchor="middle">DSH</text>
+  <text x="103" y="170" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5b6b85" text-anchor="middle">агент</text>
+  <rect x="103" y="184" width="52" height="18" rx="9" fill="#e8effb"/>
+  <text x="129" y="197" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#2f6fed" text-anchor="middle">skill / mcp</text>
+
+  <rect x="243" y="76" width="154" height="168" rx="12" fill="#fff" stroke="#c9d6ea" stroke-width="2"/>
+  <text x="320" y="122" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" fill="#1b3f9e" text-anchor="middle">mcp-1c-xml</text>
+  <text x="320" y="146" font-family="Segoe UI, Arial, sans-serif" font-size="12" fill="#5b6b85" text-anchor="middle">MCP-сервер</text>
+  <rect x="272" y="162" width="96" height="17" rx="8" fill="#eef2f9"/>
+  <text x="320" y="174" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6b85" text-anchor="middle">только чтение</text>
+  <rect x="272" y="188" width="96" height="17" rx="8" fill="#eef2f9"/>
+  <text x="320" y="200" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#5b6b85" text-anchor="middle">дисковый кэш</text>
+
+  <rect x="462" y="52" width="150" height="216" rx="12" fill="#fff" stroke="#c9d6ea" stroke-width="2"/>
+  <text x="537" y="86" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="600" fill="#1b3f9e" text-anchor="middle">XML-выгрузка</text>
+  <g font-family="Consolas, monospace" font-size="10.5" fill="#41506b">
+    <text x="482" y="116">Configuration.xml</text>
+    <text x="482" y="138">Catalogs/</text>
+    <text x="482" y="160">Documents/</text>
+    <text x="482" y="182">CommonModules/</text>
+    <text x="482" y="204">Roles/</text>
+    <text x="482" y="226">XDTOPackages/</text>
+  </g>
+  <rect x="474" y="240" width="126" height="18" rx="9" fill="#fff3d6"/>
+  <text x="537" y="253" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#8a6100" text-anchor="middle">+ расширения (CFE)</text>
+
+  <defs>
+    <marker id="a" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto">
+      <path d="M0 0 L9 4.5 L0 9 z" fill="#2f6fed"/>
+    </marker>
+  </defs>
+  <line x1="182" y1="150" x2="237" y2="150" stroke="#2f6fed" stroke-width="2.5" marker-end="url(#a)"/>
+  <line x1="401" y1="150" x2="456" y2="150" stroke="#2f6fed" stroke-width="2.5" marker-end="url(#a)"/>
+  <text x="209" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#2f6fed" text-anchor="middle">JSON-RPC</text>
+  <text x="428" y="140" font-family="Segoe UI, Arial, sans-serif" font-size="10" fill="#2f6fed" text-anchor="middle">read</text>
+
+  <text x="320" y="292" font-family="Segoe UI, Arial, sans-serif" font-size="11.5" fill="#5b6b85" text-anchor="middle">Платформа 1С не запускается</text>
+</svg>

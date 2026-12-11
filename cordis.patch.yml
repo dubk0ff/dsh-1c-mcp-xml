@@ -1,0 +1,28 @@
+# dsh-1c-mcp-xml — подключение MCP-сервера mcp-1c-xml к DeepSeek Harness.
+#
+# Пути к выгрузкам НЕ хранятся в этом файле: плагин универсален и одинаков
+# на всех машинах. Аргументы читаются из файла конфигурации
+#
+#     $DSH_HOME/1c-mcp-xml.json      (обычно ~/.dsh/1c-mcp-xml.json)
+#
+# Формат файла описан в README.md. Шаблон — 1c-mcp-xml.example.json.
+#
+# Выражение !!js вычисляется Loader'ом в контексте плагина, где доступны
+# dshHomePath и глобальный process. Оно возвращает массив аргументов
+# командной строки для MCP-сервера вида:
+#   [launcher, '--root', <root>, '--extension', <ext>, ...]
+#
+# ВАЖНО: в этой области НЕТ `require` — Loader выполняется как ES-модуль,
+# и все попытки вызвать require падают с "ReferenceError: require is not
+# defined" уже после установки. Файловая система берётся через
+# process.getBuiltinModule('node:fs') (Node 20+).
+
+- insert:
+    - id: mcp-1c-xml
+      name: '@deepseek-ai/dsh-mcp-client'
+      config:
+        serverName: 1C
+        transport: stdio
+        command: node
+        args: !!js (()=>{const fs=process.getBuiltinModule('node:fs');const c=JSON.parse(fs.readFileSync(dshHomePath('1c-mcp-xml.json'),'utf8'));const k=c.default&&c.servers[c.default]?c.default:Object.keys(c.servers)[0];const s=c.servers[k];const e=s.extensions||[];return [s.launcher,'--root',s.root].concat(e.reduce((a,x)=>a.concat(['--extension',x]),[]))})()
+        failOnStartupError: true

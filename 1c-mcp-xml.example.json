@@ -1,0 +1,19 @@
+{
+  "default": "erp",
+  "servers": {
+    "erp": {
+      "launcher": "D:/DeepSeek/1C/ERP/mcp-1c-xml/dist/mcp-1c-xml.mjs",
+      "root": "D:/DeepSeek/1C/ERP/Конфигурация",
+      "extensions": [
+        "D:/DeepSeek/1C/ERP/ВКП_МаркировкаАстрон",
+        "D:/DeepSeek/1C/ERP/ЭС_ВКП",
+        "D:/DeepSeek/1C/ERP/EDiN_ЭДО"
+      ]
+    },
+    "ut": {
+      "launcher": "D:/DeepSeek/1C/UT/mcp-1c-xml/dist/mcp-1c-xml.mjs",
+      "root": "D:/DeepSeek/1C/UT/Конфигурация",
+      "extensions": []
+    }
+  }
+}

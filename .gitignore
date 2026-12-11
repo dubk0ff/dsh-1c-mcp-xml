@@ -1,0 +1,6 @@
+# Плагин dsh-1c-mcp-xml: пути к выгрузкам машинно-специфичны
+1c-mcp-xml.json
+
+# Служебное
+node_modules/
+*.log
