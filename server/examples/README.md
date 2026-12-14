@@ -19,7 +19,7 @@ node dist/mcp-1c-xml.mjs --help
 Проверка, что сервер видит данные (укажите свои пути):
 
 ```bash
-node dist/mcp-1c-xml.mjs --root "D:/DeepSeek/1C/ERP/Конфигурация" --help
+node dist/mcp-1c-xml.mjs --root "C:/Bases/ERP/Конфигурация" --help
 ```
 
 ---
@@ -37,15 +37,15 @@ node dist/mcp-1c-xml.mjs --root "D:/DeepSeek/1C/ERP/Конфигурация" --
         transport: stdio
         command: node
         args:
-          - 'D:/DeepSeek/1C/mcp-1c-xml/dist/mcp-1c-xml.mjs'
+          - 'C:/Tools/mcp-1c-xml/dist/mcp-1c-xml.mjs'
           - '--root'
-          - 'D:/DeepSeek/1C/ERP/Конфигурация'
+          - 'C:/Bases/ERP/Конфигурация'
           - '--extension'
-          - 'D:/DeepSeek/1C/ERP/ВКП_МаркировкаАстрон'
+          - 'C:/Bases/ERP/Расширение1'
           - '--extension'
-          - 'D:/DeepSeek/1C/ERP/ЭС_ВКП'
+          - 'C:/Bases/ERP/Расширение2'
           - '--extension'
-          - 'D:/DeepSeek/1C/ERP/EDiN_ЭДО'
+          - 'C:/Bases/ERP/Расширение3'
 ```
 
 > ⚠️ Именно `insert:` — запись `- id: ...` без `insert` **молча игнорируется**
@@ -63,9 +63,9 @@ node dist/mcp-1c-xml.mjs --root "D:/DeepSeek/1C/ERP/Конфигурация" --
     "1c": {
       "command": "node",
       "args": [
-        "D:/DeepSeek/1C/mcp-1c-xml/dist/mcp-1c-xml.mjs",
-        "--root", "D:/DeepSeek/1C/ERP/Конфигурация",
-        "--extension", "D:/DeepSeek/1C/ERP/ВКП_МаркировкаАстрон"
+        "C:/Tools/mcp-1c-xml/dist/mcp-1c-xml.mjs",
+        "--root", "C:/Bases/ERP/Конфигурация",
+        "--extension", "C:/Bases/ERP/Расширение1"
       ]
     }
   }
@@ -92,7 +92,7 @@ node dist/mcp-1c-xml.mjs --root "D:/DeepSeek/1C/ERP/Конфигурация" --
 
 | Вопрос | Что вызовет агент |
 |---|---|
-| Что расширение ЭС_ВКП меняет в базовой конфигурации? | `list_overrides` |
+| Что расширение Расширение2 меняет в базовой конфигурации? | `list_overrides` |
 | Какие методы расширение заменяет целиком? | `list_overrides` + фильтр `&Вместо` |
 | Где в базе лежит метод `ИзменитьСтатусКодовМаркировки`? | `list_overrides` |
 | Что реально исполнится в этом методе? | `list_overrides` → `read_module` (оба) |
@@ -122,9 +122,9 @@ node dist/mcp-1c-xml.mjs --root "D:/DeepSeek/1C/ERP/Конфигурация" --
 |---|---|
 | Корней | 4 (1 база + 3 расширения) |
 | Точек переопределения всего | **52** |
-| — `ВКП_МаркировкаАстрон` | 15 |
-| — `ЭС_ВКП` | 37 |
-| — `EDiN_ЭДО` | **0** (это норма — в нём нет доработок кода) |
+| — `Расширение1` | 15 |
+| — `Расширение2` | 37 |
+| — `Расширение3` | **0** (это норма — в нём нет доработок кода) |
 | По аннотациям | `&После` 23, `&Вместо` 17, `&Перед` 9, `&ИзменениеИКонтроль` 3 |
 | Разрешено в базе | **52 из 52** |
 | Документов в базе | 613 |
@@ -144,7 +144,7 @@ node dist/mcp-1c-xml.mjs --root "D:/DeepSeek/1C/ERP/Конфигурация" --
 | Инструменты не появились | DSH не перезапущен после правки конфига |
 | Инструменты не появились, логов нет | Блок записан без `insert:` — игнорируется молча |
 | `spawn EPERM` | Ограничение sandbox; запускайте вне него |
-| `EDiN_ЭДО` даёт 0 точек | Норма: `purpose=AddOn`, дополнение без переопределений |
+| `Расширение3` даёт 0 точек | Норма: `purpose=AddOn`, дополнение без переопределений |
 | Первый `workspace_info` ~8 секунд | Обход 67 445 каталогов; далее кэш |
 
 ---
@@ -160,10 +160,10 @@ node dist/mcp-1c-xml.mjs --root "D:/DeepSeek/1C/ERP/Конфигурация" --
 
 ```powershell
 # Укажите каталог, СОДЕРЖАЩИЙ папки с выгрузками
-node dist\__tests__\smoke.mjs    "D:\DeepSeek\1C\ERP"
-node dist\__tests__\metadata.mjs "D:\DeepSeek\1C\ERP"
-node dist\__tests__\e2e.cjs      "D:\DeepSeek\1C\ERP"
-node dist\__tests__\edge.cjs     "D:\DeepSeek\1C\ERP"
+node dist\__tests__\smoke.mjs    "C:\Bases\ERP"
+node dist\__tests__\metadata.mjs "C:\Bases\ERP"
+node dist\__tests__\e2e.cjs      "C:\Bases\ERP"
+node dist\__tests__\edge.cjs     "C:\Bases\ERP"
 ```
 
 Все четыре должны вывести `*** ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ ***`.

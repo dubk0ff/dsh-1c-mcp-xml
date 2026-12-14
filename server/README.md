@@ -87,11 +87,11 @@ node build.mjs        # single-file бандл + компиляция тесто
     "1c-ext": {
       "command": "node",
       "args": [
-        "D:/DeepSeek/MCP/mcp-1c-xml/dist/mcp-1c-xml.mjs",
-        "--root", "D:/DeepSeek/MCP/Конфигурация",
-        "--extension", "D:/DeepSeek/MCP/ВКП_МаркировкаАстрон",
-        "--extension", "D:/DeepSeek/MCP/ЭС_ВКП",
-        "--extension", "D:/DeepSeek/MCP/EDiN_ЭДО"
+        "C:/Bases/mcp-1c-xml/dist/mcp-1c-xml.mjs",
+        "--root", "C:/Bases/ERP/Конфигурация",
+        "--extension", "C:/Bases/ERP/Расширение1",
+        "--extension", "C:/Bases/ERP/Расширение2",
+        "--extension", "C:/Bases/ERP/Расширение3"
       ]
     }
   }

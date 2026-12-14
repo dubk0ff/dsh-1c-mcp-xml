@@ -30,7 +30,7 @@
 все зависимости встроены в бандл. Требуется только **Node.js >= 20**.
 
 ```powershell
-cd D:\DeepSeek\1C\mcp-1c-xml
+cd C:\Tools\mcp-1c-xml
 node dist\mcp-1c-xml.mjs --version
 ```
 
@@ -39,7 +39,7 @@ node dist\mcp-1c-xml.mjs --version
 Проверьте, что сервер видит ваши данные (подставьте свой путь):
 
 ```powershell
-node dist\__tests__\smoke.mjs "D:\DeepSeek\1C\ERP"
+node dist\__tests__\smoke.mjs "C:\Bases\ERP"
 ```
 
 Ожидаемый вывод: `*** ВСЕ ПРОВЕРКИ ПРОЙДЕНЫ ***`
@@ -54,8 +54,8 @@ node dist\__tests__\smoke.mjs "D:\DeepSeek\1C\ERP"
 > | `node dist\__tests__\e2e.cjs <путь>` | все 11 инструментов через MCP-протокол |
 > | `node dist\__tests__\edge.cjs <путь>` | краевые случаи и защита |
 >
-> Путь — каталог, **содержащий** `Конфигурация`, `ЭС_ВКП` и другие выгрузки.
-> Например `D:\DeepSeek\1C\ERP`, а **не** `...\ERP\Конфигурация`.
+> Путь — каталог, **содержащий** `Конфигурация`, `Расширение2` и другие выгрузки.
+> Например `C:\Bases\ERP`, а **не** `...\ERP\Конфигурация`.
 
 **Если сервер не запускается** — проверьте версию Node:
 
@@ -71,18 +71,18 @@ node --version    # требуется v20 или новее
 
 | Роль | Путь |
 |---|---|
-| Сервер | `D:\DeepSeek\1C\mcp-1c-xml\dist/mcp-1c-xml.mjs` |
-| База | `D:\DeepSeek\1C\ERP\Конфигурация` |
-| Расширение | `D:\DeepSeek\1C\ERP\ВКП_МаркировкаАстрон` |
-| Расширение | `D:\DeepSeek\1C\ERP\ЭС_ВКП` |
-| Расширение | `D:\DeepSeek\1C\ERP\EDiN_ЭДО` |
+| Сервер | `C:\Tools\mcp-1c-xml\dist\mcp-1c-xml.mjs` |
+| База | `C:\Bases\ERP\Конфигурация` |
+| Расширение | `C:\Bases\ERP\Расширение1` |
+| Расширение | `C:\Bases\ERP\Расширение2` |
+| Расширение | `C:\Bases\ERP\Расширение3` |
 
 > **Проверьте пути командой.** Путь к серверу зависит от того, куда вы его
 > скопировали, и почти наверняка отличается от примера выше.
 >
 > ```powershell
-> Test-Path 'D:\DeepSeek\1C\mcp-1c-xml\dist/mcp-1c-xml.mjs'
-> Test-Path 'D:\DeepSeek\1C\ERP\Конфигурация\Configuration.xml'
+> Test-Path 'C:\Tools\mcp-1c-xml\dist\mcp-1c-xml.mjs'
+> Test-Path 'C:\Bases\ERP\Конфигурация\Configuration.xml'
 > ```
 >
 > Обе команды должны вернуть `True`. Если `False` — найдите реальный путь
@@ -132,15 +132,15 @@ Copy-Item "$env:USERPROFILE\.dsh\profiles\web\cordis.patch.yml" `
         transport: stdio
         command: node
         args:
-          - 'D:/DeepSeek/1C/mcp-1c-xml/dist/mcp-1c-xml.mjs'
+          - 'C:/Tools/mcp-1c-xml/dist/mcp-1c-xml.mjs'
           - '--root'
-          - 'D:/DeepSeek/1C/ERP/Конфигурация'
+          - 'C:/Bases/ERP/Конфигурация'
           - '--extension'
-          - 'D:/DeepSeek/1C/ERP/ВКП_МаркировкаАстрон'
+          - 'C:/Bases/ERP/Расширение1'
           - '--extension'
-          - 'D:/DeepSeek/1C/ERP/ЭС_ВКП'
+          - 'C:/Bases/ERP/Расширение2'
           - '--extension'
-          - 'D:/DeepSeek/1C/ERP/EDiN_ЭДО'
+          - 'C:/Bases/ERP/Расширение3'
 ```
 
 **Отступы критичны** (проверено: смещение уровня ломает разбор YAML):
@@ -190,7 +190,7 @@ mcp__ERP__list_procedures
 
 Задайте вопрос:
 
-> Какие доработки внесены в расширение ЭС_ВКП?
+> Какие доработки внесены в расширение Расширение2?
 
 Агент вызовет `mcp__ERP__list_overrides` и вернёт список из 37 переопределений
 с точными адресами в базе.
@@ -209,11 +209,11 @@ mcp__ERP__list_procedures
     "1c": {
       "command": "node",
       "args": [
-        "D:/DeepSeek/1C/mcp-1c-xml/dist/mcp-1c-xml.mjs",
-        "--root", "D:/DeepSeek/1C/ERP/Конфигурация",
-        "--extension", "D:/DeepSeek/1C/ERP/ВКП_МаркировкаАстрон",
-        "--extension", "D:/DeepSeek/1C/ERP/ЭС_ВКП",
-        "--extension", "D:/DeepSeek/1C/ERP/EDiN_ЭДО"
+        "C:/Tools/mcp-1c-xml/dist/mcp-1c-xml.mjs",
+        "--root", "C:/Bases/ERP/Конфигурация",
+        "--extension", "C:/Bases/ERP/Расширение1",
+        "--extension", "C:/Bases/ERP/Расширение2",
+        "--extension", "C:/Bases/ERP/Расширение3"
       ]
     }
   }
@@ -234,7 +234,7 @@ mcp__ERP__list_procedures
 Если клиент не показывает инструменты, проверьте сервер напрямую:
 
 ```powershell
-cd D:\DeepSeek\1C\mcp-1c-xml
+cd C:\Tools\mcp-1c-xml
 node dist\__tests__\smoke.mjs
 ```
 
@@ -255,7 +255,7 @@ node dist\__tests__\smoke.mjs
 
 ```yaml
       - '--root'
-      - 'D:/DeepSeek/1C/ERP/Конфигурация'
+      - 'C:/Bases/ERP/Конфигурация'
 ```
 
 Инструменты работают, `list_overrides` вернёт пустой список с причиной
@@ -265,7 +265,7 @@ node dist\__tests__\smoke.mjs
 
 ```yaml
       - '--extension'
-      - 'D:/DeepSeek/1C/ERP/ВКП_МаркировкаАстрон'
+      - 'C:/Bases/ERP/Расширение1'
 ```
 
 Переопределения будут найдены, но **адреса в базе не разрешатся** —
@@ -285,7 +285,7 @@ node dist\__tests__\smoke.mjs
         transport: stdio
         command: node
         args:
-          - 'D:/DeepSeek/1C/mcp-1c-xml/dist/mcp-1c-xml.mjs'
+          - 'C:/Tools/mcp-1c-xml/dist/mcp-1c-xml.mjs'
           - '--root'
           - 'D:/ДругаяБаза/Конфигурация'
 ```
@@ -302,7 +302,7 @@ node dist\__tests__\smoke.mjs
 
 1. **Проверьте, что DSH перезапущен** — конфиг читается только при старте.
 2. **Проверьте отступы в YAML** — табуляция ломает разбор.
-3. **Проверьте пути** — файл `D:\DeepSeek\1C\mcp-1c-xml\dist/mcp-1c-xml.mjs` существует?
+3. **Проверьте пути** — файл `C:\Tools\mcp-1c-xml\dist\mcp-1c-xml.mjs` существует?
 4. **Проверьте `node` в PATH**: `node --version` в новом терминале.
 5. **Посмотрите логи DSH** — ошибка подключения MCP пишется в лог.
 
@@ -311,7 +311,7 @@ node dist\__tests__\smoke.mjs
 Проверьте вручную:
 
 ```powershell
-cd D:\DeepSeek\1C\mcp-1c-xml
+cd C:\Tools\mcp-1c-xml
 node dist\__tests__\smoke.mjs
 ```
 
@@ -358,7 +358,7 @@ node dist\__tests__\smoke.mjs
 | Вопрос | Что вызовет агент |
 |---|---|
 | Что за конфигурация загружена? На поддержке? | `workspace_info` |
-| Что расширение ЭС_ВКП меняет в базе? | `list_overrides` |
+| Что расширение Расширение2 меняет в базе? | `list_overrides` |
 | Какие модули расширение заменяет целиком? | `list_overrides` + фильтр `&Вместо` |
 | Что делает метод `ИзменитьСтатусКодовМаркировки`? | `list_overrides` → `read_module` (оба) |
 | Какие объекты добавило расширение? | `list_metadata_objects` + `origin: own` |
@@ -416,15 +416,15 @@ node dist\__tests__\smoke.mjs
         transport: stdio
         command: node
         args:
-          - 'D:/DeepSeek/1C/mcp-1c-xml/dist/mcp-1c-xml.mjs'
+          - 'C:/Tools/mcp-1c-xml/dist/mcp-1c-xml.mjs'
           - '--root'
-          - 'D:/DeepSeek/1C/ERP/Конфигурация'
+          - 'C:/Bases/ERP/Конфигурация'
           - '--extension'
-          - 'D:/DeepSeek/1C/ERP/ВКП_МаркировкаАстрон'
+          - 'C:/Bases/ERP/Расширение1'
           - '--extension'
-          - 'D:/DeepSeek/1C/ERP/ЭС_ВКП'
+          - 'C:/Bases/ERP/Расширение2'
           - '--extension'
-          - 'D:/DeepSeek/1C/ERP/EDiN_ЭДО'
+          - 'C:/Bases/ERP/Расширение3'
 ```
 
 ---
