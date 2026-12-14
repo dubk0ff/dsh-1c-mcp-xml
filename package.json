@@ -1,29 +1,40 @@
 {
   "name": "dsh-1c-mcp-xml",
-  "version": "1.0.0",
-  "description": "Подключение MCP-сервера mcp-1c-xml к DSH: анализ XML-выгрузки конфигурации 1С и расширений",
+  "version": "3.0.0",
+  "description": "Самодостаточный плагин DSH: MCP-сервер mcp-1c-xml целиком в поставке — исходники, тесты, сборка. Анализ XML-выгрузки конфигурации 1С и расширений",
   "type": "module",
   "license": "MIT",
   "keywords": [
     "dsh",
     "dsh-bundle",
+    "deepseek-harness",
     "1c",
     "mcp"
   ],
   "exports": {
     "./locale/*.json": "./locale/*.json",
-    "./icon": "./icon.svg"
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
   },
   "files": [
     "cordis.patch.yml",
+    "server",
     "locale/*.json",
     "docs",
     "icon.svg",
-    "README.md"
+    "README.md",
+    "CHANGELOG.md"
   ],
+  "scripts": {
+    "server:build": "node server/build.mjs",
+    "server:test": "node server/dist/__tests__/smoke.mjs"
+  },
   "dsh": {
     "bundle": {
       "patch": "./cordis.patch.yml"
     }
+  },
+  "engines": {
+    "node": ">=20"
   }
 }

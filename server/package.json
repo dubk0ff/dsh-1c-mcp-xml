@@ -1,0 +1,39 @@
+{
+  "name": "mcp-1c-xml",
+  "version": "1.2.0",
+  "description": "MCP-сервер для анализа конфигурации 1С, выгруженной в XML, с фокусом на доработки в расширениях",
+  "type": "module",
+  "bin": {
+    "mcp-1c-xml": "dist/mcp-1c-xml.mjs"
+  },
+  "main": "dist/mcp-1c-xml.mjs",
+  "files": [
+    "dist/mcp-1c-xml.mjs",
+    "README.md",
+    "CONNECT.md"
+  ],
+  "scripts": {
+    "build": "node build.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "node dist/mcp-1c-xml.mjs",
+    "test:smoke": "node dist/__tests__/smoke.mjs",
+    "test:metadata": "node dist/__tests__/metadata.mjs",
+    "test:help-bsp": "node dist/__tests__/help-bsp.mjs",
+    "test:e2e": "node dist/__tests__/e2e.cjs",
+    "test:edge": "node dist/__tests__/edge.cjs",
+    "test": "npm run test:smoke && npm run test:metadata && npm run test:help-bsp && npm run test:e2e && npm run test:edge"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.5",
+    "esbuild": "^0.28.2",
+    "tsx": "^4.23.15",
+    "typescript": "^7.0.2"
+  }
+}

@@ -1,7 +1,7 @@
 {
   "meta": {
     "title": "1C: XML dump analysis (MCP)",
-    "description": "Connects the mcp-1c-xml MCP server: analyses a 1C configuration and its extensions dumped to XML, without running the platform.",
+    "description": "Self-contained plugin bundling the whole mcp-1c-xml MCP server — sources, tests and build included. Analyses a 1C configuration and its extensions dumped to XML, without running the platform.",
     "detail": "docs/DETAIL.md"
   }
 }

@@ -1,21 +1,43 @@
-# dsh-1c-mcp-xml — подключение MCP-сервера mcp-1c-xml к DeepSeek Harness.
+# dsh-1c-mcp-xml — самодостаточный плагин: MCP-сервер mcp-1c-xml в поставке.
 #
-# Пути к выгрузкам НЕ хранятся в этом файле: плагин универсален и одинаков
-# на всех машинах. Аргументы читаются из файла конфигурации
+# ЧТО ИДЁТ В ПОСТАВКЕ
+#   server/                     — ПОЛНЫЙ репозиторий MCP-сервера, встроенный в плагин.
+#                                 Исходники, тесты, сборка, документация.
+#   server/dist/mcp-1c-xml.mjs  — сам сервер (собран esbuild, node_modules не нужны)
+#   server/dist/data/bsp-prefixes.json — ресурс префиксов БСП (для classify_bsp)
+#   server/1c-mcp-xml.json      — шаблон конфигурации
+#   server/src/                 — исходники TypeScript
+#   server/dist/__tests__/      — самодостаточные тесты (запускаются без node_modules)
 #
-#     $DSH_HOME/1c-mcp-xml.json      (обычно ~/.dsh/1c-mcp-xml.json)
+#   Отдельный репозиторий mcp-1c-xml больше не нужен: плагин самодостаточен.
+#   Собрать сервер заново можно прямо внутри плагина:
+#       cd server && npm install && node build.mjs
 #
-# Формат файла описан в README.md. Шаблон — 1c-mcp-xml.example.json.
+# ЧЕГО НЕ ХВАТАЕТ ПОСЛЕ УСТАНОВКИ
+#   Только путей к выгрузкам 1С. Они машинно-специфичны, поэтому лежат
+#   в файле ВНЕ плагина:
 #
-# Выражение !!js вычисляется Loader'ом в контексте плагина, где доступны
-# dshHomePath и глобальный process. Оно возвращает массив аргументов
-# командной строки для MCP-сервера вида:
-#   [launcher, '--root', <root>, '--extension', <ext>, ...]
+#       $DSH_HOME/1c-mcp-xml.json      (обычно ~/.dsh/1c-mcp-xml.json)
 #
-# ВАЖНО: в этой области НЕТ `require` — Loader выполняется как ES-модуль,
-# и все попытки вызвать require падают с "ReferenceError: require is not
-# defined" уже после установки. Файловая система берётся через
-# process.getBuiltinModule('node:fs') (Node 20+).
+#   При первом запуске, если файла нет, он создаётся автоматически из
+#   шаблона server/1c-mcp-xml.json. После этого достаточно вписать свои
+#   пути и перезапустить плагин.
+#
+# ЧТО ВЫЧИСЛЯЕТСЯ
+#   Каталог самого плагина находится через
+#       <DSH_PROFILE_DIR>/node_modules/<имя пакета>
+#   (при установке DSH делает там junction на пакет). Оттуда берётся
+#   launcher и шаблон конфигурации.
+#
+#   Кэш сервера уводится в $DSH_HOME/cache/1c-mcp-xml, чтобы разбор
+#   выгрузки не писал ничего внутрь каталога плагина.
+#
+# ВАЖНО ПРО !!js
+#   В этой области НЕТ `require` — Loader исполняется как ES-модуль,
+#   поэтому require падает с "ReferenceError: require is not defined"
+#   уже после установки. Файловая система берётся через
+#   process.getBuiltinModule('node:fs') (Node 20+).
+#   `__dirname` здесь равен "." и не указывает на плагин.
 
 - insert:
     - id: mcp-1c-xml
@@ -24,5 +46,5 @@
         serverName: 1C
         transport: stdio
         command: node
-        args: !!js (()=>{const fs=process.getBuiltinModule('node:fs');const c=JSON.parse(fs.readFileSync(dshHomePath('1c-mcp-xml.json'),'utf8'));const k=c.default&&c.servers[c.default]?c.default:Object.keys(c.servers)[0];const s=c.servers[k];const e=s.extensions||[];return [s.launcher,'--root',s.root].concat(e.reduce((a,x)=>a.concat(['--extension',x]),[]))})()
+        args: !!js (()=>{const fs=process.getBuiltinModule('node:fs');const path=process.getBuiltinModule('node:path');const pkg='dsh-1c-mcp-xml';const bundle=path.join(process.env.DSH_PROFILE_DIR||'',['node','modules'].join('_'),pkg);const launcher=path.join(bundle,'server','dist','mcp-1c-xml.mjs');const template=path.join(bundle,'server','1c-mcp-xml.json');const cfg=dshHomePath('1c-mcp-xml.json');if(!fs.existsSync(cfg))fs.copyFileSync(template,cfg);const c=JSON.parse(fs.readFileSync(cfg,'utf8'));const k=c.default&&c.servers&&c.servers[c.default]?c.default:Object.keys(c.servers||{})[0];const s=(c.servers||{})[k];if(!s)return [launcher,'--help'];const ex=(s.extensions||[]).filter(p=>fs.existsSync(p));return [launcher,'--cache-dir',dshHomePath('cache','1c-mcp-xml'),'--root',s.root].concat(ex.reduce((a,x)=>a.concat(['--extension',x]),[]))})()
         failOnStartupError: true
